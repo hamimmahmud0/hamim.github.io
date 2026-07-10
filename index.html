@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hamim Mahmud — Civil Engineering · AI for Intelligent Transportation</title>
+<meta name="description" content="Hamim Mahmud — Civil Engineering undergraduate at BUET working at the intersection of deep learning, computer vision, and Intelligent Transportation Systems." />
+<meta name="author" content="Hamim Mahmud" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Hamim Mahmud — AI for Intelligent Transportation" />
+<meta property="og:description" content="Civil Engineering undergraduate at BUET working on deep learning, computer vision, and Intelligent Transportation Systems." />
+<meta property="og:url" content="https://hamimmahmud0.github.io/" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23F7F2E8'/%3E%3Ctext x='50' y='50' font-family='Georgia,serif' font-size='54' fill='%23C0451C' text-anchor='middle' dominant-baseline='central'%3EH%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Newsreader:ital,opsz,wght@0,6..72,380..560;1,6..72,400..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --paper:#F7F2E8;
+    --paper-2:#FBF8F1;
+    --ink:#1C1913;
+    --ink-soft:#4A443A;
+    --muted:#8A8272;
+    --line:rgba(28,25,19,.16);
+    --line-soft:rgba(28,25,19,.09);
+    --accent:#C0451C;
+    --accent-deep:#9A3612;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --display:"Fraunces",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-optical-sizing:auto;
+    font-size:clamp(1.02rem,.55rem + .55vw,1.16rem);
+    line-height:1.66;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* subtle paper grain */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:var(--paper);}
+
+  .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;}
+  .accent{color:var(--accent);}
+
+  /* ---------- Layout ---------- */
+  .shell{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:clamp(1.4rem,3vw,2.6rem) clamp(1.3rem,5vw,3.4rem) 5rem;
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:clamp(2rem,6vw,5.5rem);
+    position:relative;z-index:2;
+  }
+
+  /* ---------- Sidebar ---------- */
+  aside{position:relative;}
+  .rail{position:sticky;top:clamp(1.4rem,3vw,2.6rem);}
+  .monogram{
+    font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1;
+    display:inline-flex;align-items:baseline;gap:.15rem;margin-bottom:.2rem;
+  }
+  .monogram .dot{color:var(--accent);}
+  .rail .role{color:var(--muted);margin:.55rem 0 2rem;display:block;}
+
+  nav.toc{border-top:1px solid var(--line);margin-bottom:2rem;}
+  nav.toc a{
+    display:flex;gap:.7rem;align-items:baseline;
+    padding:.62rem 0;border-bottom:1px solid var(--line-soft);
+    color:var(--ink-soft);transition:color .2s,padding .25s;
+  }
+  nav.toc a .num{font-family:var(--mono);font-size:.66rem;color:var(--muted);letter-spacing:.1em;}
+  nav.toc a .lbl{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;}
+  nav.toc a:hover{color:var(--accent);padding-left:.35rem;}
+  nav.toc a.active{color:var(--ink);}
+  nav.toc a.active .num,nav.toc a.active .lbl{color:var(--accent);}
+
+  .contact{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.8rem;}
+  .contact a,.contact span{font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;color:var(--ink-soft);text-transform:none;}
+  .contact a{border-bottom:1px solid transparent;width:fit-content;transition:border-color .2s,color .2s;}
+  .contact a:hover{color:var(--accent);border-color:var(--accent);}
+  .contact .k{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.62rem;margin-bottom:-.35rem;}
+
+  .btn-cv{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.6rem .9rem;border:1px solid var(--ink);color:var(--ink);
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .btn-cv:hover{background:var(--accent);border-color:var(--accent);color:var(--paper);}
+
+  /* ---------- Main ---------- */
+  main{max-width:760px;min-width:0;}
+
+  /* Hero */
+  .hero{padding-bottom:clamp(2rem,5vw,3.6rem);border-bottom:1px solid var(--line);margin-bottom:clamp(2.4rem,5vw,4rem);}
+  .kicker{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;color:var(--muted);margin-bottom:clamp(1.4rem,4vw,2.6rem);}
+  h1{
+    font-family:var(--display);font-weight:340;
+    font-size:clamp(3.2rem,4.2rem + 3vw,7.4rem);
+    line-height:.92;letter-spacing:-.02em;margin:0;
+    font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;
+  }
+  h1 em{font-style:italic;color:var(--accent);font-weight:360;}
+  .standfirst{
+    font-size:clamp(1.2rem,.9rem + .8vw,1.5rem);
+    line-height:1.5;color:var(--ink-soft);margin:clamp(1.6rem,4vw,2.4rem) 0 0;max-width:36ch;
+    font-weight:400;
+  }
+  .hero .loc{margin-top:1.6rem;color:var(--muted);}
+
+  /* Section frame */
+  section{padding:clamp(2.2rem,5vw,3.4rem) 0;border-top:1px solid var(--line);scroll-margin-top:2rem;}
+  section:first-of-type{border-top:none;padding-top:0;}
+  .sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem;}
+  .sec-head .no{font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.1em;}
+  .sec-head h2{
+    font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,1.2rem + 1.4vw,2.5rem);
+    letter-spacing:-.01em;margin:0;line-height:1;
+  }
+
+  p{margin:0 0 1.1rem;}
+  p:last-child{margin-bottom:0;}
+  .lead{font-size:1.12em;}
+
+  /* Interests grid */
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem;}
+  .tags span{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.03em;
+    padding:.4rem .7rem;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);
+  }
+
+  .interest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.6rem 2rem;margin-top:.5rem;}
+  .interest-grid h3{font-family:var(--display);font-weight:500;font-size:1.15rem;margin:0 0 .4rem;}
+  .interest-grid .n{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.1em;display:block;margin-bottom:.5rem;}
+  .interest-grid p{font-size:.96rem;color:var(--ink-soft);}
+
+  /* Timeline (education) */
+  .entry{display:grid;grid-template-columns:130px 1fr;gap:1.4rem;padding:1.2rem 0;border-bottom:1px solid var(--line-soft);}
+  .entry:last-child{border-bottom:none;}
+  .entry .when{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.03em;padding-top:.35rem;}
+  .entry h3{font-family:var(--display);font-weight:500;font-size:1.22rem;margin:0 0 .25rem;line-height:1.2;}
+  .entry .sub{color:var(--ink-soft);font-size:.98rem;}
+  .entry .note{color:var(--muted);font-size:.92rem;margin-top:.4rem;}
+
+  /* Publications */
+  .pub{padding:1.4rem 0;border-bottom:1px solid var(--line-soft);}
+  .pub:last-child{border-bottom:none;}
+  .pub .idx{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.08em;}
+  .pub h3{font-family:var(--display);font-weight:460;font-size:1.24rem;line-height:1.28;margin:.5rem 0 .5rem;}
+  .pub .authors{font-size:.96rem;color:var(--ink-soft);}
+  .pub .authors b{color:var(--ink);font-weight:600;}
+  .pub .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;}
+  .pub .meta span{font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);padding:.28rem .55rem;text-transform:uppercase;}
+
+  /* Projects */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .card{
+    background:var(--paper);padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;
+    transition:background .25s;position:relative;min-height:180px;
+  }
+  .card:hover{background:var(--paper-2);}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;}
+  .card .lang{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;}
+  .card .stars{font-family:var(--mono);font-size:.66rem;color:var(--muted);}
+  .card h3{font-family:var(--display);font-weight:500;font-size:1.18rem;margin:.1rem 0 0;line-height:1.15;}
+  .card h3 a{display:inline-flex;align-items:center;gap:.3rem;}
+  .card p{font-size:.9rem;color:var(--ink-soft);line-height:1.5;margin:0;}
+  .card .arrow{margin-top:auto;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;transition:color .2s,transform .2s;}
+  .card:hover .arrow{color:var(--accent);}
+  .repo-all{margin-top:1.4rem;}
+  .repo-all a{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--accent);color:var(--accent);padding-bottom:.15rem;}
+
+  .explore{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line-soft);}
+  .explore .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.6rem;}
+  .explore p{font-size:.95rem;color:var(--ink-soft);}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.6rem 2rem;}
+  .skills .col h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem;padding-bottom:.5rem;border-bottom:1px solid var(--line-soft);}
+  .skills .col ul{list-style:none;margin:0;padding:0;}
+  .skills .col li{padding:.28rem 0;font-size:.98rem;color:var(--ink-soft);}
+
+  /* Aside note (PhD) */
+  .note-block{border-left:2px solid var(--accent);padding:.3rem 0 .3rem 1.4rem;margin:0;}
+  .note-block p{color:var(--ink-soft);}
+
+  /* Footer */
+  footer{grid-column:1 / -1;margin-top:2rem;padding-top:1.8rem;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--muted);}
+  footer .mono{color:var(--muted);}
+  footer a:hover{color:var(--accent);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;gap:2.4rem;}
+    .rail{position:static;}
+    nav.toc{display:flex;flex-wrap:wrap;gap:.2rem .4rem;border-top:none;border-bottom:1px solid var(--line);padding-bottom:1rem;}
+    nav.toc a{border:none;padding:.3rem .1rem;}
+    nav.toc a .num{display:none;}
+    .rail .role{margin-bottom:1.2rem;}
+    main{max-width:none;}
+    .projects{grid-template-columns:1fr;}
+    .entry{grid-template-columns:1fr;gap:.3rem;}
+    .entry .when{padding-top:0;}
+  }
+  @media (max-width:460px){
+    .card{min-height:0;}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+  <!-- ================= SIDEBAR ================= -->
+  <aside>
+    <div class="rail">
+      <a class="monogram" href="#top">Hamim<span class="dot">.</span></a>
+      <span class="role mono">Civil Eng · BUET</span>
+
+      <nav class="toc" aria-label="Sections">
+        <a href="#overview"><span class="num">01</span><span class="lbl">Overview</span></a>
+        <a href="#research"><span class="num">02</span><span class="lbl">Research</span></a>
+        <a href="#education"><span class="num">03</span><span class="lbl">Education</span></a>
+        <a href="#publications"><span class="num">04</span><span class="lbl">Publications</span></a>
+        <a href="#projects"><span class="num">05</span><span class="lbl">Projects</span></a>
+        <a href="#skills"><span class="num">06</span><span class="lbl">Skills</span></a>
+      </nav>
+
+      <div class="contact">
+        <span class="k mono">Email</span>
+        <a href="mailto:hamimmahmud0@gmail.com">hamimmahmud0@gmail.com</a>
+        <span class="k mono">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/hamimmahmud-170101187" target="_blank" rel="noopener">/in/hamimmahmud</a>
+        <span class="k mono">GitHub</span>
+        <a href="https://github.com/hamimmahmud0" target="_blank" rel="noopener">@hamimmahmud0</a>
+        <span class="k mono">Location</span>
+        <span>Dhaka, Bangladesh</span>
+      </div>
+
+      <a class="btn-cv" href="Profile.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main id="top">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="kicker mono">
+        <span>Curriculum Vitae</span>
+        <span>Updated 2026</span>
+      </div>
+      <h1>Hamim<br />Mahmud</h1>
+      <p class="standfirst">
+        Civil engineering undergraduate building <em>data-driven systems</em>
+        for the way cities move — where deep learning meets intelligent transportation.
+      </p>
+      <p class="loc mono">Transportation Engineering × Artificial Intelligence</p>
+    </header>
+
+    <!-- 01 OVERVIEW -->
+    <section id="overview" class="reveal">
+      <div class="sec-head"><span class="no">01</span><h2>Overview</h2></div>
+      <p class="lead">
+        I am a Civil Engineering undergraduate at the Bangladesh University of Engineering
+        and Technology (BUET), working at the intersection of transportation engineering
+        and artificial intelligence.
+      </p>
+      <p>
+        My work centers on developing data-driven solutions for transportation and
+        infrastructure challenges through machine learning, computer vision, and software
+        development. Recent projects span traffic data analytics, autonomous sensing
+        systems, stereo and monocular depth estimation, and large-language-model
+        applications. I am particularly drawn to transportation safety, autonomous
+        vehicles, and intelligent mobility — and to the research questions that sit
+        between civil systems and modern AI.
+      </p>
+      <div class="tags" aria-label="Focus areas">
+        <span>Deep Learning</span>
+        <span>Computer Vision</span>
+        <span>Intelligent Transport Systems</span>
+        <span>Autonomous Sensing</span>
+        <span>Traffic Analytics</span>
+      </div>
+    </section>
+
+    <!-- 02 RESEARCH -->
+    <section id="research" class="reveal">
+      <div class="sec-head"><span class="no">02</span><h2>Research Interests</h2></div>
+      <div class="interest-grid">
+        <div>
+          <span class="n mono">A</span>
+          <h3>Perception for Mobility</h3>
+          <p>Computer vision and depth estimation for road scenes — detection, stereo/monocular geometry, and edge-deployed sensing for vehicles and infrastructure.</p>
+        </div>
+        <div>
+          <span class="n mono">B</span>
+          <h3>Intelligent Transportation Systems</h3>
+          <p>Traffic data analytics, safety modelling, and learning-based control for smarter, safer, and more equitable urban mobility.</p>
+        </div>
+        <div>
+          <span class="n mono">C</span>
+          <h3>Autonomous & Embedded Sensing</h3>
+          <p>Low-cost, synchronized camera systems and firmware that bring perception pipelines onto real hardware in the field.</p>
+        </div>
+        <div>
+          <span class="n mono">D</span>
+          <h3>Applied Machine Learning</h3>
+          <p>Practical ML and LLM applications for engineering workflows — from image-based measurement to reproducible research tooling.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 EDUCATION -->
+    <section id="education" class="reveal">
+      <div class="sec-head"><span class="no">03</span><h2>Education</h2></div>
+      <div class="entry">
+        <div class="when mono">2022 — Present</div>
+        <div>
+          <h3>Bangladesh University of Engineering &amp; Technology</h3>
+          <div class="sub">B.Sc. in Civil Engineering</div>
+          <div class="note">Focus on Transportation Engineering; independent study in AI, computer vision, and Intelligent Transportation Systems.</div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when mono">2015 — 2021</div>
+        <div>
+          <h3>Pabna Cadet College</h3>
+          <div class="sub">Secondary &amp; Higher Secondary Education</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 PUBLICATIONS -->
+    <section id="publications" class="reveal">
+      <div class="sec-head"><span class="no">04</span><h2>Publications</h2></div>
+      <div class="pub">
+        <span class="idx mono">P01</span>
+        <h3>Image Processing–Based Automated Detection and Counting of Coliform Colonies on Petri Dishes for Water Quality Analysis</h3>
+        <div class="authors"><b>Hamim Mahmud</b> et al.</div>
+        <p style="margin:.6rem 0 0;color:var(--ink-soft);font-size:.98rem;">
+          An image-processing pipeline that automates the detection and enumeration of
+          coliform colonies on cultured Petri dishes, reducing manual counting effort
+          in water-quality assessment.
+        </p>
+        <div class="meta">
+          <span>Computer Vision</span>
+          <span>Water Quality</span>
+          <span>Image Processing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="sec-head"><span class="no">05</span><h2>Selected Projects</h2></div>
+      <div class="projects">
+
+        <article class="card">
+          <div class="top"><span class="lang">C · Firmware</span><span class="stars">Embedded CV</span></div>
+          <h3><a href="https://github.com/hamimmahmud0/dual_esp32cam_system" target="_blank" rel="noopener">Dual ESP32-CAM System</a></h3>
+          <p>High-performance ESP32-CAM firmware serving a full web UI from SD card (SDIO) and exposing complete OV2640 sensor control via REST — built for synchronized, real-time field capture.</p>
+          <span class="arrow">View repository →</span>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="lang">Python · Deep Learning</span><span class="stars">Depth</span></div>
+          <h3><a href="https://github.com/hamimmahmud0/kaggle-da3-pipeline" target="_blank" rel="noopener">Depth Anything V3 Pipeline</a></h3>
+          <p>Batch-inference pipeline for running Depth Anything V3 monocular depth estimation at scale on Kaggle notebooks — reproducible dense depth for road-scene experiments.</p>
+          <span class="arrow">View repository →</span>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="lang">MATLAB · Civil</span><span class="stars">Geospatial</span></div>
+          <h3><a href="https://github.com/hamimmahmud0/road-earthwork-calculation-matlab" target="_blank" rel="noopener">Road Earthwork Calculator</a></h3>
+          <p>MATLAB application that computes road earthwork quantities, generates contour maps, and plots cross-sectional profiles directly from survey data.</p>
+          <span class="arrow">View repository →</span>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="lang">Python · Tooling</span><span class="stars">★ 6</span></div>
+          <h3><a href="https://github.com/hamimmahmud0/kaggle-tunnel" target="_blank" rel="noopener">Kaggle Tunnel</a></h3>
+          <p>A pipeline to open an SSH tunnel into Kaggle notebooks — a practical utility for driving remote GPU training and long-running experiments.</p>
+          <span class="arrow">View repository →</span>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="lang">Svelte · Tooling</span><span class="stars">DX</span></div>
+          <h3><a href="https://github.com/hamimmahmud0/git-config-manager" target="_blank" rel="noopener">Git Config Manager</a></h3>
+          <p>A lightweight desktop-style manager for GitHub SSH keys and multi-identity git configuration, built with Svelte.</p>
+          <span class="arrow">View repository →</span>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="lang">Python · Systems</span><span class="stars">Networking</span></div>
+          <h3><a href="https://github.com/hamimmahmud0/Fare-Drive" target="_blank" rel="noopener">Fare-Drive</a></h3>
+          <p>Turns a personal machine into a shareable network drive over a Cloudflare tunnel — self-hosted file access without exposing infrastructure.</p>
+          <span class="arrow">View repository →</span>
+        </article>
+
+      </div>
+
+      <div class="repo-all">
+        <a href="https://github.com/hamimmahmud0?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub →</a>
+      </div>
+
+      <div class="explore">
+        <span class="k">Research explorations</span>
+        <p>
+          Actively studying state-of-the-art vision research through hands-on forks and
+          reproductions — including <b>YOLOv12</b> (attention-centric real-time detection),
+          <b>MonSter++</b> (unified stereo &amp; multi-view depth), <b>Detectron2</b>, and
+          camera-model / stereo-depth pipelines with OpenCV.
+        </p>
+      </div>
+    </section>
+
+    <!-- 06 SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="sec-head"><span class="no">06</span><h2>Technical Skills</h2></div>
+      <div class="skills">
+        <div class="col">
+          <h4>Machine Learning</h4>
+          <ul>
+            <li>Deep Learning · CNNs</li>
+            <li>Computer Vision</li>
+            <li>Object Detection (YOLO)</li>
+            <li>Depth Estimation</li>
+            <li>LLM Applications</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Programming</h4>
+          <ul>
+            <li>Python</li>
+            <li>C / C++ (Embedded)</li>
+            <li>MATLAB</li>
+            <li>SQL · SQLite</li>
+            <li>JavaScript · Svelte</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Tools &amp; Systems</h4>
+          <ul>
+            <li>PyTorch · OpenCV</li>
+            <li>Flask · REST APIs</li>
+            <li>ESP32 · Edge Devices</li>
+            <li>Git · Linux</li>
+            <li>Kaggle · Cloud GPU</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Domain</h4>
+          <ul>
+            <li>Transportation Eng.</li>
+            <li>Traffic Analytics</li>
+            <li>Intelligent Transport</li>
+            <li>Autonomous Sensing</li>
+            <li>Infrastructure Data</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="mono">© 2026 Hamim Mahmud</span>
+      <span class="mono">Set in Fraunces &amp; IBM Plex Mono</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+  // Active-section highlighting for the sidebar nav
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var sections = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+
+    if ('IntersectionObserver' in window){
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){
+            links.forEach(function(l){ l.classList.remove('active'); });
+            if (map[e.target.id]) map[e.target.id].classList.add('active');
+          }
+        });
+      }, { rootMargin:'-30% 0px -60% 0px', threshold:0 });
+      sections.forEach(function(s){ obs.observe(s); });
+
+      // Reveal-on-scroll
+      var rev = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){ e.target.classList.add('in'); rev.unobserve(e.target); }
+        });
+      }, { threshold:0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ rev.observe(el); });
+    }
+  })();
+</script>
+</body>
+</html>
